@@ -1,13 +1,13 @@
-### Foundation Models (Cognition Layer)
-### Planning, Reasoning & Control
+### 1. Foundation Models (Cognition Layer)
+### 2. Planning, Reasoning & Control
 * Instruction prompt (vis ADK or Playbook) VS flow/page design (Dialogflow)
-### Knowledge & Infrastructure
-### Infrastructure & Systems
-### Tool Use & Action Layer
+### 3. Knowledge & Infrastructure
+### 4. Infrastructure & Systems
+### 5. Tool Use & Action Layer
 * OpenAPI, APIgee for external APIs
-### Memory Systems
+### 6. Memory Systems
 * Short term memory: Session state - Direct access or through callback context
-### Agent orchestration and coordination
+### 7. Agent orchestration and coordination
 #### Pattern A: Supervisor / Orchestrator
 ```User → Orchestrator Agent → Sub-agents (as tools)```
 * One central agent:
@@ -27,6 +27,25 @@
 * Planner agent decomposes tasks
 * Executors perform subtasks
 * Optional evaluator/refiner loop
+#### Key coordination “technologies”
+* Control flow
+  * Graph edges (LangGraph)
+  * Conditional routing
+  * Loops / retries
+* State management
+  * Shared state object
+  * Memory stores (vector DB, SQL, etc.)
+* Communication
+  * Tool-calling (structured)
+  * Messages (LLM prompts)
+  * External signals (events/webhooks)
+* Scheduling & execution
+  * Sync vs async execution
+  * Durable runtime (checkpointing)
+* Observability & governance
+  * Tracing (LangSmith)
+  * Human-in-the-loop
+  * Guardrails / validation
 #### Overhead of multiple agents
 * Exponential Token Consumption: Each agent interaction requires LLM calls
 * "Coordination Tax": Agents must share context, update states, and negotiate, which creates a "coordination tax"
@@ -34,14 +53,14 @@
 * Component Failure: The system becomes more fragile
 * Deadlocks
 * Debugging Difficulty
-### Safety, Alignment & Governance
+### 8. Safety, Alignment & Governance
 * Design the roles of help desk agents with allowed activities
 * Don't expose sensitive information like acc number
-### Evaluation & Monitoring
+### 9. Evaluation & Monitoring
 * Monitoring: Tool failure tracking
 * Evaluation: Next Route, Tool calls, States, Success criteria, 
   * Simulation environment, Grounded on historical data
   * Test case management/generation
-### Human Interface
+### 10. Human Interface
 * Chat UI
 * Feedback loops
