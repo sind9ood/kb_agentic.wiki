@@ -25,10 +25,10 @@
 Security, Privacy, & Access Control
 Performance & Cost optimization
 
-## More RAG Strategies
-        - Agentic Rag: Determine retrieval policy (e.g. chucks or documents)
-        - Knowledge graph
-        - Self reflective RAG
+## More retrieval Strategies
+- Agentic Rag: Determine retrieval policy (e.g. chucks or documents)
+- Knowledge graph
+- Self reflective RAG
 
 ## The RAG Triad
 #### Retrieval — “Did we fetch the right information?”
