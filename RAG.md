@@ -19,7 +19,18 @@
 ### 7. Content assembly & Prompt engineering
 * Source ordering, Citation tagging, Grounding instructions
 
-### 8. The RAG Triad
+## Evaluation & Quality Measurements 
+* Online: user feedback, implicit signals, A/B testing
+* LLM as a judge
+Security, Privacy, & Access Control
+Performance & Cost optimization
+
+## More RAG Strategies
+        - Agentic Rag: Determine retrieval policy (e.g. chucks or documents)
+        - Knowledge graph
+        - Self reflective RAG
+
+## The RAG Triad
 #### Retrieval — “Did we fetch the right information?”
 Finding the most relevant documents from a knowledge base for a query.
 * Key questions to explain
@@ -64,14 +75,3 @@ The LLM producing the final answer grounded in retrieved context.
   * Prompt constraints
   * Citation enforcement
   * Answer verification
-
-## Evaluation & Quality Measurements 
-* Online: user feedback, implicit signals, A/B testing
-* LLM as a judge
-Security, Privacy, & Access Control
-Performance & Cost optimization
-
-## More RAG Strategies
-        - Agentic Rag: Determine retrieval policy (e.g. chucks or documents)
-        - Knowledge graph
-        - Self reflective RAG
