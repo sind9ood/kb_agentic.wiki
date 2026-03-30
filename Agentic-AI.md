@@ -61,6 +61,16 @@
 * Evaluation: Next Route, Tool calls, States, Success criteria, 
   * Simulation environment, Grounded on historical data
   * Test case management/generation
+#### Observability? Debugging
+If an agent pipeline fails or produces a wrong result, how would you debug it?
+* Observability ≠ debugging. 
+The question asked about observability first — that's the proactive instrumentation layer (traces, logs, metrics) that makes debugging possible. Distributed tracing (Trace IDs) across agent hops (like OpenTelemetry), structured logging of every tool call and LLM completion, and latency/cost metrics per agent
+* Technologies to consider
+  * Checkpointing
+  * Human in the loop
+  * Prompt debugging
+  * Evaluation frameworks: LLM as a judge, Regression test
+  * Replay & time travel debugging
 ### 10. Human Interface
 * Chat UI
 * Feedback loops
