@@ -19,6 +19,14 @@ Use comparative ranking.
 > 3. Train value function to predict R
 > 4. Compute advantage A = R − V
 > 5. Update policy using A
+#### The Loss Function: The RM is trained using a Bradley-Terry model. The objective is to maximize the difference between the score of the winning response and the losing response:$$L(\theta) = -E_{(x, y_w, y_l) \sim D} [\log(\sigma(r_\theta(x, y_w) - r_\theta(x, y_l)))]$$
+* The Role of the KL Penalty
+To prevent the model from drifting too far from its original language capabilities
+* Clipped objective
+Standard Policy Gradient methods are unstable. If the update step is too large, the model's performance collapses.
+#### Main Failure Modes:
+* OOD (Out-of-Distribution) Inputs: If the RM is used to score responses during PPO that look nothing like the training data, the scores become arbitrary and unreliable.
+* Overfitting: The RM might learn to reward specific "tokens" (like "I'm happy to help!") rather than the actual quality of the reasoning.
 ## GRPO fundamentals
 * Maximize expected relative (group-normalized) advantage, subject to a KL constraint to a reference policy.
 * Characteristics
