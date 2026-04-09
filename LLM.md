@@ -17,7 +17,24 @@
   * Reward model provides scalar reward
   * Value function estimates expected reward
   * Policy updated via advantage estimation
-
+## Tokenization
+#### BPE
+#### SentencePiece
+## LLM Training
+#### Causal LLM (Decoder only)
+Causal models are designed for Generative AI. 
+They are trained to predict the next token in a sequence based strictly on the tokens that came before it.
+* Attention Mechanism: They use Masked Self-Attention (not to be confused with Masked Language Modeling). This ensures that the model cannot "cheat" by looking at future words during training.
+* Directionality: Unidirectional (Left-to-Right).
+* Best For: Creative writing, chatbots, code generation, and following complex instructions.
+* Examples: GPT-4, Llama 3, Mistral, Claude.
+#### Masked LM (Encoder only)
+Masked models are designed for Understanding and Representation. 
+During training, a certain percentage of words in a sentence are hidden (masked), and the model must predict them using the context of the entire sentence.
+* Attention Mechanism: They use Bi-directional Self-Attention. The model looks at both the words to the left and the words to the right of the mask to understand the meaning.
+* Directionality: Bidirectional.
+* Best For: Sentiment analysis, named entity recognition (NER), text classification, and sentence embeddings.
+* Examples: BERT, RoBERTa, ALBERT.
 ## LLM Decoding Strategies
 #### Greedy decoding
 * Picks highest-probability token each step
