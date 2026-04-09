@@ -38,6 +38,25 @@ During training, a certain percentage of words in a sentence are hidden (masked)
 * Directionality: Bidirectional.
 * Best For: Sentiment analysis, named entity recognition (NER), text classification, and sentence embeddings.
 * Examples: BERT, RoBERTa, ALBERT.
+## LLM Fine-tuning Strategies
+#### Full Fine-Tuning (FFT)
+FFT involves updating all parameters of the model.
+* Parameter Efficiency: Low.
+* Catastrophic Forgetting: High
+* Inference Overhead: None.
+```Best For: When you have massive, high-quality datasets and require the absolute maximum performance for a single, specific domain.```
+#### LoRA (Low-Rank Adaptation)
+Instead of updating the massive weight matrix $W$, it freezes $W$ and injects two smaller, trainable matrices, $A$ and $B$.
+* Parameter Efficiency: Extremely High. You only save the small $A$ and $B$ matrices (adapters).
+* Catastrophic Forgetting: Low. 
+* Inference Overhead: Zero (post-merge). 
+```Best For: General use cases, consumer hardware (via QLoRA), and multi-tenant environments where you swap adapters for different users.```
+#### Prefix Tuning
+* It prepends a sequence of trainable continuous vectors (virtual tokens) to the input of every layer in the transformer.
+* How it works: Unlike a text prompt ("Translate this:"), these "prefixes" are embedding vectors that the model optimizes. The model "thinks" it is seeing a specific prefix that steers its behavior toward a task.
+* Parameter Efficiency: High. You only store the prefix vectors.
+* Inference Overhead: Low but Present. Every input sequence length is effectively reduced because the "prefix" takes up some of the context window, and the model must process these extra tokens in the self-attention layers.
+```Best For: Tasks where you want to keep the model weights 100% static and only "steer" the attention mechanism.```
 ## LLM Decoding Strategies
 #### Greedy decoding
 * Picks highest-probability token each step
