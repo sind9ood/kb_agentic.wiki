@@ -14,11 +14,11 @@ Use comparative ranking.
 * Policy model (LLM), Reward model (trained from HF), Value function (Estimate rewards at time t)
 * Update Value function and Policy model during training
 * Steps
-> 1. Sample response with policy πθ
-> 2. Compute reward R using frozen RM
-> 3. Train value function to predict R
-> 4. Compute advantage A = R − V
-> 5. Update policy using A
+  * 1. Sample response with policy πθ
+  * 2. Compute reward R using frozen RM
+  * 3. Train value function to predict R
+  * 4. Compute advantage A = R − V
+  * 5. Update policy using A
 #### The Loss Function: 
 The RM is trained using a Bradley-Terry model. The objective is to maximize the difference between the score of the winning response and the losing response:$$L(\theta) = -E_{(x, y_w, y_l) \sim D} [\log(\sigma(r_\theta(x, y_w) - r_\theta(x, y_l)))]$$
 * The Role of the KL Penalty
