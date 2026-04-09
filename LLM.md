@@ -98,6 +98,10 @@ Top-P adapts naturally
 * Model behavior matches human intent and values
 * Achieved via instruction tuning + RLHF
 ### Hallucination
+#### Why it happen
+* The "Next-Token" Incentive ProblemLLMs are trained on Maximum Likelihood Estimation (MLE). 
+* Exposure Bias & Snowballing: During training, the model is fed "ground truth" tokens (Teacher Forcing). At inference, it predicts tokens based on its own previous (potentially wrong) predictions. A single early mistake—like hallucinating a fake year—forces the model to invent fake names and events to remain "consistent" with its own error, leading to a hallucination snowball.
+* RLHF & Helpfulness Bias: Reinforcement Learning from Human Feedback (RLHF) often inadvertently rewards "bluffing." Human annotators tend to give higher ratings to confident, polite, and authoritative-sounding answers. Consequently, models learn that saying "I don't know" is "unhelpful," encouraging them to guess when they are uncertain.
 #### Main category
 * Intrinsic (Fact-Conflicting): The model generates information that contradicts its training data or real-world facts.
 * Extrinsic (Faithfulness/Context-Conflicting): The model generates information that is unsupported by or contradicts the prompt or provided source document. 
@@ -108,9 +112,14 @@ Top-P adapts naturally
 * Temporal Disorientation: Placing historical events in the wrong time period.
 * Overclaiming: Making extreme or unsupported assertions.
 * Nonsensical/Irrelevant Output: Generating text that has no coherence or relevance to the input. 
+#### Evaluation
+* Algorithmic Metrics (NLI & Entailment)
+  * Using a smaller, specialized "Judge" model (like a Natural Language Inference or NLI model) to check for Factual Consistency.
+* Self-Consistency Checking
+* Modern Benchmarks
 ### Hallucination Mitigation
 #### Retrieval-Augmented Generation (RAG): 
-* Factual Grounding
+* Factual Grounding (Citation grounding)
 * Traceability
 #### Advanced Prompt Engineering
 * Instructional Constraints
