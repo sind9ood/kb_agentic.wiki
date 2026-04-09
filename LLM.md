@@ -19,7 +19,10 @@
   * Policy updated via advantage estimation
 ## Tokenization
 #### BPE
+BPE is a subword tokenization method that balances the efficiency of whole-word tokens with the flexibility of character-level tokens. It solves the "Out of Vocabulary" (OOV) problem by breaking unknown words into known sub-units.
 #### SentencePiece
+SentencePiece is a more advanced, "language-agnostic" approach. Its biggest innovation is treating the input as a raw stream of characters, including spaces.
+* Whitespace as a Symbol: It replaces spaces with a special character (usually a meta-symbol like _ or  ).
 ## LLM Training
 #### Causal LLM (Decoder only)
 Causal models are designed for Generative AI. 
