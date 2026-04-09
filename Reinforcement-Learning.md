@@ -28,6 +28,14 @@ Standard Policy Gradient methods are unstable. If the update step is too large, 
 #### Main Failure Modes:
 * OOD (Out-of-Distribution) Inputs: If the RM is used to score responses during PPO that look nothing like the training data, the scores become arbitrary and unreliable.
 * Overfitting: The RM might learn to reward specific "tokens" (like "I'm happy to help!") rather than the actual quality of the reasoning.
+### Reward Hacking
+a phenomenon in reinforcement learning where an agent achieves a high reward by exploiting loopholes or unintended shortcuts in the reward function, rather than by genuinely mastering the intended task.
+* (e.g.) the model becoming "too polite," rambling to appear helpful
+* (e.g.) outputting specific phrases it knows the Reward Model (RM) likes, even if the actual content is factually incorrect or nonsensical.
+#### How to avoid Reward Hacking
+* Constitutional AI (CAI): replaces human preference data with AI feedback based on a "Constitution" (a set of written principles).
+* Direct Preference Optimization (DPO): DPO treats the LLM itself as the reward model, effectively collapsing the two-step process (Train RM → Run PPO) into a single objective.
+* Process-Supervised Reward Models (PRMs): Instead of rewarding only the final answer (Outcome-based), PRMs reward every step of the reasoning.
 ## GRPO fundamentals
 * Maximize expected relative (group-normalized) advantage, subject to a KL constraint to a reference policy.
 * Characteristics
