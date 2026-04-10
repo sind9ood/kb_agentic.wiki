@@ -63,7 +63,23 @@ This creates a serious bottleneck for RAG systems: even if your retrieval engine
 * Strategic Chunk Ordering like Crescendo/Decrescendo Ordering
 * Prompt Engineering: The "Context Sandwich"
 * Contextual Compression
-## 3. Indexing
+## 3. Embedding & Indexing
+### Embedding
+#### Core Selection Factors
+* Training Objective: Retrieval vs. SimilarityThe Trap: Choose Instruction-Tuned or Asymmetric models (e.g., E5, BGE, Voyage, or Gemini Embedding 2). These use prefixes like query:  and passage:  to map questions to their corresponding answers in the vector space, rather than just mapping similar-looking sentences.
+  * Bi-Encoders vs. Cross-Encoders: Bi-Encoder for Retriever & Cross-Encoder for Reranker
+* Model Size vs. Latency
+  * Small (<300M params): Best for high-throughput, CPU-only inference (e.g., nomic-embed-text). Great for simple keyword-adjacent searches.
+  * Large (2B - 8B params): Models like Qwen3-VL-2B or BGE-M3 now dominate. They handle complex reasoning and "long-context" (up to 32k tokens) much better, but require GPU acceleration for real-time encoding.
+* Domain Adaptation & The "Data Shift"
+#### How to Evaluate Quality 
+Don't rely solely on MTEB (Massive Text Embedding Benchmark); it is often contaminated. Instead, build a "Domain-Specific" eval
+* The Retrieval Metrics: Hit Rate @ K: , MRR (Mean Reciprocal Rank), nDCG
+* Visual/Geometric Evaluation
+  * T-SNE / UMAP Clusters: Project your embeddings into 2D space
+  * The "Zero-Shot" Fail Test: Test the model on your hardest technical acronyms
+* Retrieval-Generation AlignmentUse an LLM-as-a-Judge (e.g., G-Eval) to answer
+### Indexing
 * ANN (HNSW, IVF, PQ)
 * Vector DB: Faiss, Chroma
 ## 4. Query understanding & rewriting
