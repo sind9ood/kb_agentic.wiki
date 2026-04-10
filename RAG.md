@@ -54,7 +54,15 @@ Always include an overlap (typically 10–20%). This acts as "contextual insuran
 #### Downstream Task Sensitivity
 * Code: Use larger chunks. A function needs its entire definition and surrounding comments to be useful.
 * Legal/Medical: Use smaller chunks with high overlap to ensure no nuance is lost at a boundary.
-
+### Lost in the Middle
+The 'Lost in the Middle' phenomenon is a documented behavior in LLMs where they demonstrate significantly higher recall for information located at the very beginning or the very end of a long input context, while frequently "forgetting" or ignoring information in the center.
+This creates a serious bottleneck for RAG systems: even if your retrieval engine is perfect and finds the correct document, the LLM might still fail to answer if that document is buried in the middle of a massive prompt.
+#### Strategies to Address the Problem
+* Lower top-k
+* Intelligent Reranking
+* Strategic Chunk Ordering like Crescendo/Decrescendo Ordering
+* Prompt Engineering: The "Context Sandwich"
+* Contextual Compression
 ## 3. Indexing
 * ANN (HNSW, IVF, PQ)
 * Vector DB: Faiss, Chroma
