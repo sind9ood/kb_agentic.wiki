@@ -33,7 +33,7 @@ Metadata is the "secret sauce" that allows you to perform Hybrid Search (vector 
 * Issue
   * The "Goldilocks" Problem: If the document has unusual formatting (like deep nesting or no double-newlines)
   * Fragmented Code: It often breaks code blocks or tables in ways that ruin their syntax
-#### semantic chunking
+#### Semantic chunking
 * Issue 
   * High Latency/Cost
   * Sensitivity to "Noise": If a document has a consistent "voice," the embedding distances might be too subtle to trigger a break, leading to massive, oversized chunks.
