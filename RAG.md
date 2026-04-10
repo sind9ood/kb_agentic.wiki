@@ -24,6 +24,7 @@ Metadata is the "secret sauce" that allows you to perform Hybrid Search (vector 
 * Structural Markers: Extract H1/H2 tags or section titles. These should be prepended to chunks later to maintain "global context" (e.g., "Section: Security Protocol > Sub-section: Encryption").
 * Summary Generation
 ## 2. Chunking & Document segmentation
+### 2.1 Chunking methods
 #### Fixed size
 * Issue
   * The "Mid-Sentence" Cut
@@ -43,7 +44,7 @@ Instead of choosing one size, many production systems use a Hierarchical Approac
 #### Others
 * Layout-aware chunking
 * Late chunking
-### How to Choose Chunk Size in Practice
+### 2.2 How to Choose Chunk Size in Practice
 There is no "magic number," but there is a Testing Framework you can follow:
 #### The Retrieval vs. Generation Trade-off
 * Small Chunks (100–300 tokens): High retrieval precision but low context. Use these for Fact Extraction (e.g., "What is the expiration date?").
