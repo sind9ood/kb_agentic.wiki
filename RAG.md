@@ -24,12 +24,36 @@ Metadata is the "secret sauce" that allows you to perform Hybrid Search (vector 
 * Structural Markers: Extract H1/H2 tags or section titles. These should be prepended to chunks later to maintain "global context" (e.g., "Section: Security Protocol > Sub-section: Encryption").
 * Summary Generation
 ## 2. Chunking & Document segmentation
-* Fixed size
-* sentence-based
-* semantic chunking
+#### Fixed size
+* Issue
+  * The "Mid-Sentence" Cut
+  * Lack of Structure: It ignore
+#### Recursive Character Splitting
+* Issue
+  * The "Goldilocks" Problem: If the document has unusual formatting (like deep nesting or no double-newlines)
+  * Fragmented Code: It often breaks code blocks or tables in ways that ruin their syntax
+#### semantic chunking
+* Issue 
+  * High Latency/Cost
+  * Sensitivity to "Noise": If a document has a consistent "voice," the embedding distances might be too subtle to trigger a break, leading to massive, oversized chunks.
+#### Hierarchical Chunking: The "Small-to-Big" (Parent Document) Strategy
+Instead of choosing one size, many production systems use a Hierarchical Approach:
+* Index small chunks (e.g., 200 tokens) for high-precision vector search.
+* Store a "Parent" chunk (e.g., 800 tokens) in a document store.
+#### Others
 * Layout-aware chunking
-* Late chunkikng
-* Hierarchical Chunking
+* Late chunking
+### How to Choose Chunk Size in Practice
+There is no "magic number," but there is a Testing Framework you can follow:
+#### The Retrieval vs. Generation Trade-off
+* Small Chunks (100–300 tokens): High retrieval precision but low context. Use these for Fact Extraction (e.g., "What is the expiration date?").
+* Large Chunks (500–1000 tokens): Low retrieval precision but high context. Use these for Summarization or Reasoning (e.g., "How does this policy impact remote workers?").
+#### The Overlap Strategy
+Always include an overlap (typically 10–20%). This acts as "contextual insurance." If a key fact is near the boundary of Chunk A, the overlap ensures it is also fully present at the start of Chunk B.
+#### Downstream Task Sensitivity
+* Code: Use larger chunks. A function needs its entire definition and surrounding comments to be useful.
+* Legal/Medical: Use smaller chunks with high overlap to ensure no nuance is lost at a boundary.
+
 ## 3. Indexing
 * ANN (HNSW, IVF, PQ)
 * Vector DB: Faiss, Chroma
