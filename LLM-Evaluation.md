@@ -4,6 +4,10 @@
 * Goodhart’s Law: "When a measure becomes a target, it ceases to be a good measure."
 * MT-Bench & LLM-as-a-Judge: While MT-Bench attempts to measure multi-turn conversation, it relies on a "judge" model (usually GPT-4). This introduces self-preference bias and verbosity bias.
 * Human Eval Variance
+### Rigorous Evaluation Suite
+* The "Sandbox" Approach (Functional Testing)
+* Dynamic & Adversarial Evals
+* Model-Based Evaluation with "Reference-Free" Metrics
 ## Evaluation & Debugging
 ### Dimensions
 | Dimension | What It Measures | Responsible Angle |
