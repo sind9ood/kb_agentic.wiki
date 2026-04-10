@@ -1,3 +1,9 @@
+## LLM Benchmark
+#### Limitations of Existing Benchmarks
+* Contamination: This is the "test-set leakage" problem. Because LLMs are trained on the open web, benchmarks like MMLU or HumanEval often exist in their training data. Models may be memorizing answers rather than reasoning, turning an intelligence test into a retrieval task.
+* Goodhart’s Law: "When a measure becomes a target, it ceases to be a good measure." Labs now optimize specifically for benchmark performance to climb leaderboards. This leads to "over-fitting" on the specific phrasing of MMLU questions while the model's actual generalizability remains stagnant.
+* MT-Bench & LLM-as-a-Judge: While MT-Bench attempts to measure multi-turn conversation, it relies on a "judge" model (usually GPT-4). This introduces self-preference bias (judges prefer models that sound like themselves) and verbosity bias (judges favor longer, more confident answers regardless of accuracy).
+* Human Eval Variance: Human rating is often considered the gold standard, but it is plagued by low inter-rater reliability. Different humans have different definitions of "helpful," and non-expert raters often fail to catch subtle hallucinations in technical fields like coding or medicine.
 ## Evaluation & Debugging
 ### Dimensions
 | Dimension | What It Measures | Responsible Angle |
