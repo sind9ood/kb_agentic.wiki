@@ -8,7 +8,14 @@
 * The "Sandbox" Approach (Functional Testing)
 * Dynamic & Adversarial Evals
 * Model-Based Evaluation with "Reference-Free" Metrics
+### The "Golden Set" Strategy
+The most effective way to evaluate a specialized assistant is to build a private, proprietary "Golden Set" of 100–500 highly complex, multi-step prompts that mirror your specific production use cases.
+* Expert Calibration: These should be hand-graded by domain experts once to establish a baseline.
+* LLM-as-a-Judge Alignment: Ensure your "Judge LLM" agrees with your "Expert Human" on this Golden Set before using the Judge to scale your evaluation to thousands of other samples.
+
 ## Evaluation & Debugging
+Perspective: In a professional setting, the goal of evaluation shifts from "finding the smartest model" to "finding the most reliable agent." Reliability often comes from low variance across repeated trials rather than a single high score on a public leaderboard.
+
 ### Dimensions
 | Dimension | What It Measures | Responsible Angle |
 | -- | -- | -- |
