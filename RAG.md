@@ -80,8 +80,22 @@ Don't rely solely on MTEB (Massive Text Embedding Benchmark); it is often contam
   * The "Zero-Shot" Fail Test: Test the model on your hardest technical acronyms
 * Retrieval-Generation AlignmentUse an LLM-as-a-Judge (e.g., G-Eval) to answer
 ### Indexing
-* ANN (HNSW, IVF, PQ)
+#### Indexing methods
+* Exact Search
+* ANN
+  * HNSW
+  * IVF
+  * PQ
+#### Sparse Retrieval VS Dense Retrieval
+|Feature | Sparse (BM25) Failure Mode | Dense (Vector) Failure Mode|
+|-- | -- | --|
+|Vocabulary Mismatch | Fails if the user uses different words than the document (e.g., "heart attack" vs. "myocardial infarction"). | Generally excels here, but can "hallucinate" relevance for semantically similar but factually incorrect terms.|
+|Rare Tokens/IDs | Strongest here. | Weak. Dense models often "wash out" rare token signals into a general semantic cluster.|
+|Out-of-Vocabulary | Works perfectly as long as the string exists in the text. | Fails or degrades significantly; the model must "guess" the meaning of unknown tokens.|
+|Contextual Ambiguity | Cannot distinguish "Apple" (fruit) from "Apple" (tech) without extra keywords. | Excels here. BERT-based encoders use attention to disambiguate based on surrounding words.|
+
 * Vector DB: Faiss, Chroma
+
 ## 4. Query understanding & rewriting
 * Query expansion, Query rewriting, Multi-query retrieval
 ## 5. Retrieval strategies
