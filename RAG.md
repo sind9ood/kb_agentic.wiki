@@ -89,10 +89,10 @@ Don't rely solely on MTEB (Massive Text Embedding Benchmark); it is often contam
 #### Sparse Retrieval VS Dense Retrieval
 |Feature | Sparse (BM25) Failure Mode | Dense (Vector) Failure Mode|
 |-- | -- | --|
-|Vocabulary Mismatch | Fails if the user uses different words than the document (e.g., "heart attack" vs. "myocardial infarction"). | Generally excels here, but can "hallucinate" relevance for semantically similar but factually incorrect terms.|
-|Rare Tokens/IDs | Strongest here. | Weak. Dense models often "wash out" rare token signals into a general semantic cluster.|
-|Out-of-Vocabulary | Works perfectly as long as the string exists in the text. | Fails or degrades significantly; the model must "guess" the meaning of unknown tokens.|
-|Contextual Ambiguity | Cannot distinguish "Apple" (fruit) from "Apple" (tech) without extra keywords. | Excels here. BERT-based encoders use attention to disambiguate based on surrounding words.|
+|Vocabulary Mismatch | Fails if the user uses different words | Excels but can "hallucinate" relevance for semantically similar but factually incorrect terms|
+|Rare Tokens/IDs | Strongest| Weak.|
+|Out-of-Vocabulary | Works perfectly as long as the string exists in the text. | Fails or degrades significantly|
+|Contextual Ambiguity | Cannot distinguish "Apple" (fruit) from "Apple" (tech)  | Excels|
 #### Retrieval in Practice
 * Hybrid Retrieval & Fusion
 * Learned Sparse Models (SPLADE)
