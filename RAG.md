@@ -153,6 +153,28 @@ uses an LLM-as-a-Judge to evaluate the "RAG Triad."
 * LLM as a judge
 Security, Privacy, & Access Control
 Performance & Cost optimization
+### Synthetic Eval Data Generation
+#### Workflow
+* Sampling doc chunks
+* Generate query
+* Generate answers
+* Complexity evolution
+  * Reasoning query
+  * Conditioning query
+  * Multi-context query
+#### Diversifying the dataset (Beyond happy path)
+* Adversarial queries
+* Negative samples (Out-of-distribution) queries
+* Noisy queries
+#### Risks
+* Self-Referential Bias
+* Distribution Shift: (e.g.) more "formal" and "complete" than real user queries
+* Lack of Domain Nuance
+#### Expert-in-the-Loop: The Hybrid Approach
+To mitigate these risks, use the 80/20 Rule:
+* Generate 1,000 synthetic pairs
+* Select 50–100 "Hard" cases and have a Domain Expert (like the researchers you mentor) review them.
+* Bootstrap from Logs
 
 ## More retrieval Strategies
 - Agentic Rag: Determine retrieval policy (e.g. chucks or documents)
