@@ -123,8 +123,20 @@ Produces a sparse vector (compatible with inverted indexes) but uses a transform
   * Cohere Rerank is the industry standard for "Reranking-as-a-Service," offering high performance with minimal setup.
   * Open Source: The BGE (Beijing Google Earth) reranker
 ## 7. Content assembly & Prompt engineering
-* Source ordering, Citation tagging, Grounding instructions
-
+#### Structuring the Context Window
+The order and formatting of your context chunks significantly impact the model's ability to "reason."
+* Lost in the Middle: Place the most relevant chunks (based on your reranker score) at the very top or bottom of the context block.
+* Clear Delimiters: Use explicit XML-like tags or Markdown headers to separate the instruction, the context, and the user query.
+#### Prompt Engineering
+* Explicit Grounding Instructions
+To prevent the LLM from ignoring the context in favor of its own "internal" knowledge, you must provide strict constraints:
+  * The "Strictness" Clause
+  * Handling Conflict
+  * Parametric vs. Contextual: Use a "Step-Back" or "Think First" instruction: "First, identify which parts of the context are relevant to the user query. Then, synthesize the answer based exclusively on those parts."
+* Source Citation & Verification:
+Asking the model to cite its sources is one of the most effective ways to reduce hallucinations.
+  * Inline Citations
+  * Verification Step
 ## Evaluation & Quality Measurements 
 * Online: user feedback, implicit signals, A/B testing
 * LLM as a judge
