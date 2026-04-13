@@ -138,7 +138,18 @@ Asking the model to cite its sources is one of the most effective ways to reduce
   * Inline Citations
   * Verification Step
 ## Evaluation & Quality Measurements 
-* Online: user feedback, implicit signals, A/B testing
+### RAGAS(Retrieval Augmented Generation Assessment)
+uses an LLM-as-a-Judge to evaluate the "RAG Triad."
+#### The RAGAS Metrics
+* Context Precision: Is the truly relevant information ranked high in the retrieved results?
+* Context Recall: Did the retrieved chunks actually contain all the information needed to answer the question?
+* Faithfulness: Is every claim in the answer derived only from the retrieved context?
+* Answer Relevance: Does the answer actually address the user's question, or is it just a correct but irrelevant statement?
+#### Limitations and Pitfalls
+* LLM-as-a-Judge Bias: Self-Preference Bias, Position Bias
+* The "N-way" Semantic Gap: Context Recall is notoriously difficult for LLMs to judge.
+* Human Eval vs. Automated
+### Online: user feedback, implicit signals, A/B testing
 * LLM as a judge
 Security, Privacy, & Access Control
 Performance & Cost optimization
