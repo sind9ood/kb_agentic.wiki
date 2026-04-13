@@ -103,7 +103,7 @@ Produces a sparse vector (compatible with inverted indexes) but uses a transform
 ### Hypothetical Document Embeddings (HyDE)
 #### What
 * a query-side retrieval technique designed to bridge the semantic gap between a short, information-sparse user query and the dense, fact-filled documents in a vector database.
-* Instead of embedding the user's raw question, HyDE uses an LLM to generate a "fake" or hypothetical document that answers the query. This "fake" document is then embedded and used to search the vector space. The core intuition is that a hypothetical answer will share more semantic overlap with the actual answer in the database than the original question does.
+* Instead of embedding the user's raw question, HyDE uses an LLM to generate a "fake" or hypothetical document that answers the query. This "fake" document is then embedded and used to search the vector space.
 #### When to use
 * Short query
 * Cold Start RAG (no Fine-tuning)
