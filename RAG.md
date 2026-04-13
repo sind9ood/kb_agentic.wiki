@@ -118,7 +118,10 @@ Produces a sparse vector (compatible with inverted indexes) but uses a transform
 ## 5. Retrieval strategies
 * Semantic similarity, Keyword search, Hybrid retrieval, Filtered retrieval, Temporal retrieval
 ## 6. Re-ranking & filtering
-* Cross-encoders, LLM-based rerankers
+* Bi-encoder VS Cross-encoder
+* LLM-based rerankers
+  * Cohere Rerank is the industry standard for "Reranking-as-a-Service," offering high performance with minimal setup.
+  * Open Source: The BGE (Beijing Google Earth) reranker
 ## 7. Content assembly & Prompt engineering
 * Source ordering, Citation tagging, Grounding instructions
 
