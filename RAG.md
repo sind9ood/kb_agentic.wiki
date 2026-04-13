@@ -100,7 +100,21 @@ Produces a sparse vector (compatible with inverted indexes) but uses a transform
 #### Vector DB: Faiss, Chroma
 
 ## 4. Query understanding & rewriting
-* Query expansion, Query rewriting, Multi-query retrieval
+### Hypothetical Document Embeddings (HyDE)
+#### What
+* a query-side retrieval technique designed to bridge the semantic gap between a short, information-sparse user query and the dense, fact-filled documents in a vector database.
+* Instead of embedding the user's raw question, HyDE uses an LLM to generate a "fake" or hypothetical document that answers the query. This "fake" document is then embedded and used to search the vector space. The core intuition is that a hypothetical answer will share more semantic overlap with the actual answer in the database than the original question does.
+#### When to use
+* Short query
+* Cold Start RAG (no Fine-tuning)
+* Semantic gap between query and document
+#### Risks of HyDE
+* Hallucination Bias
+* Latency & Cost
+* Irrelevant expansion
+### Other techniques
+* Multi-query retrieval (query expansion): generate multiple variations of the user's query from different perspectives.
+* Step-Back Prompting: This technique involves the LLM taking a "step back" to ask a more generalized, high-level question that covers the underlying concepts of the original query.
 ## 5. Retrieval strategies
 * Semantic similarity, Keyword search, Hybrid retrieval, Filtered retrieval, Temporal retrieval
 ## 6. Re-ranking & filtering
