@@ -78,7 +78,7 @@ Updates & deletions: How vectors are updated or removed when documents change.
 Versioning: Keep track of document/embedding versions for reproducibility.
 Feedback loop: Optionally store query/response logs to refine embeddings or improve retrieval.
 
-# 8. Operational & Dev Considerations
+## 8. Operational & Dev Considerations
 
 Scalability: Anticipate growth from thousands → millions of vectors.
 Monitoring & logging: Track query latency, retrieval accuracy, and indexing failures.
