@@ -1,16 +1,13 @@
-# 1. Document Chunking / Granularity
+## 1. Document Chunking / Granularity
 
 Why it matters: Vector embeddings are typically limited in size (e.g., OpenAI embeddings max ~8k tokens). Chunking affects retrieval relevance.
 
-Decisions to make:
+#### Decisions to make:
+* Chunk size (e.g., 500–1000 tokens vs 100 tokens for finer granularity).
+* Overlap between chunks (helps preserve context across splits).
+* Chunking strategy: sentence-based, paragraph-based, or semantic-aware.
 
-Chunk size (e.g., 500–1000 tokens vs 100 tokens for finer granularity).
-
-Overlap between chunks (helps preserve context across splits).
-
-Chunking strategy: sentence-based, paragraph-based, or semantic-aware.
-
-Impact: Too large → embeddings lose specificity. Too small → more vectors, higher storage & slower queries.
+```Impact: Too large → embeddings lose specificity. Too small → more vectors, higher storage & slower queries.```
 
 # 2. Embedding Model & Vector Dimensions
 
